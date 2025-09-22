@@ -21,6 +21,12 @@ namespace BookAPI.Controllers
             _service.AddBook(book);
             return Ok(book);
         }
+        [HttpPut]
+        public IActionResult UpdateBook(Book book)
+        {
+            _service.UpdateBook(book);
+            return Ok(book);
+        }
 
         [HttpPatch("{id}")]
         public IActionResult PartialUpdate(int id, [FromBody] Book book)

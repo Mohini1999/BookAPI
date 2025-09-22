@@ -29,7 +29,6 @@ namespace BookAPI.Services
             var existing = _repository.Get(book.Id);
             if (existing != null)
             {
-                // फक्त non-null किंवा non-default field update करणे
                 if (!string.IsNullOrEmpty(book.Title))
                     existing.Title = book.Title;
 
@@ -39,7 +38,7 @@ namespace BookAPI.Services
                 if (book.Price > 0)
                     existing.Price = book.Price;
 
-                _repository.Update(existing); // Repository ला existing object पाठवणे
+                _repository.Update(existing); 
             }
         }
 
